@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
-SERIF = "Baskerville,'Iowan Old Style','Palatino Linotype',Georgia,'Songti SC',serif"
+SERIF = "Baskerville,'Iowan Old Style','Palatino Linotype',Georgia,'Songti SC','Noto Serif CJK SC','Source Han Serif SC',SimSun,serif"
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif"
 PALETTE = """
 :root {
@@ -48,7 +48,7 @@ ITALIC = 'font-style="italic"'
 MIDLINE = 'dominant-baseline="central"'
 
 
-def txt(x, y, words, size, color="ink", font=SANS, attrs=""):
+def txt(x, y, words, size, color="ink", font=SERIF, attrs=""):
     return (f'<text x="{x}" y="{y}" fill="var(--{color})" font-family="{font}" '
             f'font-size="{size}" {attrs}>{escape(words)}</text>')
 
@@ -76,6 +76,77 @@ def plate(name, w, h, title, desc, content):
         encoding="utf-8")
 
 
+# Editorial text is set in the artwork because GitHub strips font-family from README HTML.
+# A native-text reading option in each README carries the same example and decisions.
+# Each pair is the same copy with line breaks chosen for the two compositions.
+COPY = {
+    "en": {
+        "intro": (
+            ["Edit scientific English with $sae in Codex. Preserve the data, citations, and strength of each claim."],
+            ["Edit scientific English with $sae in Codex.", "Preserve the data, citations, and strength", "of each claim."]),
+        "proof": (
+            ["“Of course” is a preface. “Do not establish” limits what the study can claim."],
+            ["“Of course” is a preface. “Do not establish”", "limits what the study can claim."]),
+        "values": (
+            ["In this example, each value stays with its model. Each citation must likewise stay with its finding."],
+            ["In this example, each value stays with its model.", "Each citation must likewise stay with its finding."]),
+        "decisions": (
+            ["Missing context alone does not invalidate a claim. When the evidence conflicts, retain the claim",
+             "and query the author if permitted. For clean text only, preserve unresolved local ambiguity."],
+            ["Missing context alone does not invalidate a claim.",
+             "When the evidence conflicts, retain the claim", "and query the author if permitted. For clean text",
+             "only, preserve unresolved local ambiguity."]),
+    },
+    "zh": {
+        "intro": (
+            ["用 $sae 在 Codex 中润色科研英文，保留数据、引文和结论的适用范围。"],
+            ["用 $sae 在 Codex 中润色科研英文，", "保留数据、引文和结论的适用范围。"]),
+        "proof": (
+            ["Of course 是铺垫；do not establish 则限定了这项研究能得出什么结论。"],
+            ["Of course 是铺垫；do not establish", "则限定了这项研究能得出什么结论。"]),
+        "values": (
+            ["在这个示例中，每个数值都属于特定的模型；每处引文也应跟随它所支持的发现。"],
+            ["在这个示例中，每个数值都属于特定的模型；", "每处引文也应跟随它所支持的发现。"]),
+        "decisions": (
+            ["缺少上下文，不等于主张错误。若已给出的证据与主张矛盾，保留原意，在允许时询问作者。",
+             "如果只需正文，就保留无法安全消除的局部歧义。"],
+            ["缺少上下文，不等于主张错误。若已给出的", "证据与主张矛盾，保留原意，在允许时询问",
+             "作者。如果只需正文，就保留无法安全消除", "的局部歧义。"]),
+    },
+}
+
+
+def with_caption(stem, w, h, title, desc, artwork, role, mobile, zh):
+    lang = "zh" if zh else "en"
+    lines = COPY[lang][role][int(mobile)]
+    centered = role == "intro"
+    inset, leading, tail = (21, 25, 9) if mobile else (24, 27, 12)
+    size = 19 if mobile else 20
+    x = w / 2 if centered else grid(mobile).edge
+    for i, words in enumerate(lines):
+        artwork.append(txt(x, h + inset + i * leading, words, size, "soft" if centered else "ink",
+                           SERIF, CENTER if centered else ""))
+    suffix = "-mobile" if mobile else ""
+    # Preserve the original English asset URLs; localize the two newly bilingual plates.
+    if zh and role in {"intro", "proof"}:
+        stem += "-zh"
+    plate(stem + suffix + ".svg", w, h + inset + (len(lines)-1)*leading + tail,
+          title, desc + " " + ("".join(lines) if zh else " ".join(lines)), artwork)
+
+
+def headings(zh):
+    # Natural widths (rather than full-width images) keep titles at reading size on desktop.
+    titles = [
+        ("proof", "一处删改" if zh else "In the margins", 116 if zh else 173),
+        ("values", "数值与归属" if zh else "Evidence and attribution", 145 if zh else 277),
+        ("decisions", "何时交给作者" if zh else "When to ask the author", 173 if zh else 265),
+        ("start", "快速上手" if zh else "Quick start", 116 if zh else 142),
+    ]
+    for key, title, width in titles:
+        plate(f"heading-{'zh' if zh else 'en'}-{key}.svg", width, 36, title, title,
+              [txt(1, 27, title, 26, "ink", SERIF)])
+
+
 def silk():
     """Interpolate two folded cubic splines: every filament follows the same continuous sheet."""
     # Control points for the two selvedges of each length of silk (three cubic segments).
@@ -99,7 +170,7 @@ def silk():
     return "".join(layers)
 
 
-def cover(mobile):
+def cover(mobile,zh):
     w,h = (400,225) if mobile else (920,292)
     # A quiet vignette dissolves into the page at every edge.
     start, end = (159,260) if mobile else (304,493)
@@ -118,15 +189,15 @@ def cover(mobile):
         art = f'<g transform="translate(37 17) scale(.39 .57)">{art}</g>'
     half_rule, rule_y = (21,193) if mobile else (31,251)
     c += [f'<g mask="url(#fade)">{art}</g>',
-          txt(axis,38 if mobile else 52,"SCIENTIFIC ENGLISH",10.5 if mobile else 12,"soft",
+          txt(axis,38 if mobile else 52,"SCIENTIFIC ENGLISH",10.5 if mobile else 12,"soft",SANS,
               attrs=f'{CENTER} letter-spacing="2" word-spacing="3"'),
           txt(axis,127 if mobile else 180,"SAE",86 if mobile else 133,"ink",SERIF,
               f'{CENTER} letter-spacing="{-4 if mobile else -6}"'),
           txt(axis,161 if mobile else 221,"Standard Academic Editing",20 if mobile else 31,
               "soft",SERIF,f'{CENTER} {ITALIC}'),
           line(axis-half_rule,rule_y,axis+half_rule,rule_y,"graph")]
-    plate("hero-mobile.svg" if mobile else "hero.svg",w,h,"SAE · Standard Academic Editing",
-          "The SAE wordmark beside two folded ribbons drawn in fine violet lines.",c)
+    with_caption("hero",w,h,"SAE · Standard Academic Editing",
+                 "The SAE wordmark beside two folded ribbons drawn in fine violet lines.",c,"intro",mobile,zh)
 
 
 def wording(x,y,parts,size):
@@ -142,7 +213,7 @@ def wording(x,y,parts,size):
     return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{SERIF}" fill="var(--ink)">{"".join(content)}</text>'
 
 
-def proof(mobile):
+def proof(mobile,zh):
     g = grid(mobile)
     w, left, right, mid = g.width, g.edge, g.width - g.edge, g.width // 2
     if mobile:
@@ -170,8 +241,8 @@ def proof(mobile):
             for j,words in enumerate(lines):
                 c.append(wording(x,89+j*34,words,24))
         c.append(path(f"M{mid-12} 116h24m-5-4 5 4-5 4","graph",1.1))
-    plate("proof-mobile.svg" if mobile else "proof.svg",w,h,"Original and edited manuscript excerpt",
-          "Of course is deleted. Do not establish is retained: the result does not establish full replacement.",c)
+    with_caption("proof",w,h,"Original and edited manuscript excerpt",
+                 "The result does not establish full replacement.",c,"proof",mobile,zh)
 
 
 def numbers(mobile,zh):
@@ -190,9 +261,9 @@ def numbers(mobile,zh):
         y=137 if mobile else 159
         c += [line(x,y,x+length,y),line(x,y,x+length*value/100,y,"graph",1.6),
               dot(round(x+length*value/100,2),y,3.8,"violet" if i==0 else "soft",hollow=i==1)]
-    plate(f"values-{'zh' if zh else 'en'}{'-mobile' if mobile else ''}.svg",w,h,
-          "测试队列中的准确率" if zh else "Test-cohort accuracy",
-          "Illustrative values on identical 0 to 100 percent scales: proposed method 87.4%, baseline model 81.2%.",c)
+    with_caption(f"values-{'zh' if zh else 'en'}",w,h,"测试队列中的准确率" if zh else "Test-cohort accuracy",
+                 "Illustrative values on identical 0 to 100 percent scales: proposed method 87.4%, baseline model 81.2%.",
+                 c,"values",mobile,zh)
 
 
 def routes(mobile,zh):
@@ -214,15 +285,16 @@ def routes(mobile,zh):
               txt(action_x,y,action if zh else eng,19 if mobile else 26,"violet",SERIF,MIDLINE)]
         if not mobile:
             c.append(line(547,y,599,y))
-    plate(f"decisions-{'zh' if zh else 'en'}{'-mobile' if mobile else ''}.svg",w,h,
-          "如何选择编辑方式" if zh else "Choosing an edit",
-          "Edit language directly, query concrete conflicts when allowed, and preserve a claim when context is missing.",c)
+    with_caption(f"decisions-{'zh' if zh else 'en'}",w,h,"如何选择编辑方式" if zh else "Choosing an edit",
+                 "Edit language directly, query concrete conflicts when allowed, and retain claims when context is missing.",
+                 c,"decisions",mobile,zh)
 
 
 if __name__ == "__main__":
-    for narrow in (False,True):
-        cover(narrow)
-        proof(narrow)
-        for chinese in (False,True):
+    for chinese in (False,True):
+        headings(chinese)
+        for narrow in (False,True):
+            cover(narrow,chinese)
+            proof(narrow,chinese)
             numbers(narrow,chinese)
             routes(narrow,chinese)

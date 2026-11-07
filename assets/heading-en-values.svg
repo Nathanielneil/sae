@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="277" height="36" viewBox="0 0 277 36" role="img" aria-labelledby="title desc">
+<title id="title">Evidence and attribution</title>
+<desc id="desc">Evidence and attribution</desc>
+<style>
+:root {
+  --paper:#fff; --ink:#302d40; --soft:#625e73;
+  --violet:#634f81; --old:#795e68; --hair:#d9d4e2; --graph:#aa9ebd;
+  --bloom:#e9e4f2; --silk:#a08bb8; --glint:#c6b9d3; --echo:#b9a39c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:#0d1117; --ink:#eeeaf1; --soft:#c0bbc9;
+    --violet:#cfbce6; --old:#d4b7c1; --hair:#494858; --graph:#a699b8;
+    --bloom:#292637; --silk:#88799f; --glint:#ad9ac3; --echo:#ad9596;
+  }
+}
+</style>
+<rect width="277" height="36" fill="var(--paper)"/>
+<text x="1" y="27" fill="var(--ink)" font-family="Baskerville,'Iowan Old Style','Palatino Linotype',Georgia,'Songti SC','Noto Serif CJK SC','Source Han Serif SC',SimSun,serif" font-size="26" >Evidence and attribution</text>
+</svg>

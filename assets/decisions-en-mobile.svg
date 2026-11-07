@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="168" viewBox="0 0 400 168" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="273" viewBox="0 0 400 273" role="img" aria-labelledby="title desc">
 <title id="title">Choosing an edit</title>
-<desc id="desc">Edit language directly, query concrete conflicts when allowed, and preserve a claim when context is missing.</desc>
+<desc id="desc">Edit language directly, query concrete conflicts when allowed, and retain claims when context is missing. Missing context alone does not invalidate a claim. When the evidence conflicts, retain the claim and query the author if permitted. For clean text only, preserve unresolved local ambiguity.</desc>
 <style>
 :root {
   --paper:#fff; --ink:#302d40; --soft:#625e73;
@@ -15,17 +15,21 @@
   }
 }
 </style>
-<rect width="400" height="168" fill="var(--paper)"/>
+<rect width="400" height="273" fill="var(--paper)"/>
 <path d="M2 84C17.66 84 16.5 35 31 35" fill="none" stroke="var(--graph)" stroke-width="1" opacity="1" stroke-linecap="round"/>
 <circle cx="31" cy="35" r="2.8" fill="var(--paper)" stroke="var(--graph)" stroke-width="1.5"/>
-<text x="44" y="35" fill="var(--soft)" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" dominant-baseline="central">Language only</text>
-<text x="234" y="35" fill="var(--violet)" font-family="Baskerville,'Iowan Old Style','Palatino Linotype',Georgia,'Songti SC',serif" font-size="19" dominant-baseline="central">Edit directly</text>
+<text x="44" y="35" fill="var(--soft)" font-family="Baskerville,'Iowan Old Style','Palatino Linotype',Georgia,'Songti SC','Noto Serif CJK SC','Source Han Serif SC',SimSun,serif" font-size="17" dominant-baseline="central">Language only</text>
+<text x="234" y="35" fill="var(--violet)" font-family="Baskerville,'Iowan Old Style','Palatino Linotype',Georgia,'Songti SC','Noto Serif CJK SC','Source Han Serif SC',SimSun,serif" font-size="19" dominant-baseline="central">Edit directly</text>
 <path d="M2 84C17.66 84 16.5 84 31 84" fill="none" stroke="var(--graph)" stroke-width="1" opacity="1" stroke-linecap="round"/>
 <circle cx="31" cy="84" r="2.8" fill="var(--paper)" stroke="var(--graph)" stroke-width="1.5"/>
-<text x="44" y="84" fill="var(--soft)" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" dominant-baseline="central">Conflicting evidence</text>
-<text x="234" y="84" fill="var(--violet)" font-family="Baskerville,'Iowan Old Style','Palatino Linotype',Georgia,'Songti SC',serif" font-size="19" dominant-baseline="central">Ask the author</text>
+<text x="44" y="84" fill="var(--soft)" font-family="Baskerville,'Iowan Old Style','Palatino Linotype',Georgia,'Songti SC','Noto Serif CJK SC','Source Han Serif SC',SimSun,serif" font-size="17" dominant-baseline="central">Conflicting evidence</text>
+<text x="234" y="84" fill="var(--violet)" font-family="Baskerville,'Iowan Old Style','Palatino Linotype',Georgia,'Songti SC','Noto Serif CJK SC','Source Han Serif SC',SimSun,serif" font-size="19" dominant-baseline="central">Ask the author</text>
 <path d="M2 84C17.66 84 16.5 133 31 133" fill="none" stroke="var(--graph)" stroke-width="1" opacity="1" stroke-linecap="round"/>
 <circle cx="31" cy="133" r="2.8" fill="var(--paper)" stroke="var(--graph)" stroke-width="1.5"/>
-<text x="44" y="133" fill="var(--soft)" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" dominant-baseline="central">Missing context</text>
-<text x="234" y="133" fill="var(--violet)" font-family="Baskerville,'Iowan Old Style','Palatino Linotype',Georgia,'Songti SC',serif" font-size="19" dominant-baseline="central">Keep the claim</text>
+<text x="44" y="133" fill="var(--soft)" font-family="Baskerville,'Iowan Old Style','Palatino Linotype',Georgia,'Songti SC','Noto Serif CJK SC','Source Han Serif SC',SimSun,serif" font-size="17" dominant-baseline="central">Missing context</text>
+<text x="234" y="133" fill="var(--violet)" font-family="Baskerville,'Iowan Old Style','Palatino Linotype',Georgia,'Songti SC','Noto Serif CJK SC','Source Han Serif SC',SimSun,serif" font-size="19" dominant-baseline="central">Keep the claim</text>
+<text x="2" y="189" fill="var(--ink)" font-family="Baskerville,'Iowan Old Style','Palatino Linotype',Georgia,'Songti SC','Noto Serif CJK SC','Source Han Serif SC',SimSun,serif" font-size="19" >Missing context alone does not invalidate a claim.</text>
+<text x="2" y="214" fill="var(--ink)" font-family="Baskerville,'Iowan Old Style','Palatino Linotype',Georgia,'Songti SC','Noto Serif CJK SC','Source Han Serif SC',SimSun,serif" font-size="19" >When the evidence conflicts, retain the claim</text>
+<text x="2" y="239" fill="var(--ink)" font-family="Baskerville,'Iowan Old Style','Palatino Linotype',Georgia,'Songti SC','Noto Serif CJK SC','Source Han Serif SC',SimSun,serif" font-size="19" >and query the author if permitted. For clean text</text>
+<text x="2" y="264" fill="var(--ink)" font-family="Baskerville,'Iowan Old Style','Palatino Linotype',Georgia,'Songti SC','Noto Serif CJK SC','Source Han Serif SC',SimSun,serif" font-size="19" >only, preserve unresolved local ambiguity.</text>
 </svg>
